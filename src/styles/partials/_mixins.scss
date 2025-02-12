@@ -1,13 +1,37 @@
-@use "./variables";
+@use "./variables" as *;
+@use "./functions" as *;
 
 @mixin tablet {
-    @media (min-width: 768px) {
-      @content;
-    }
+  @media (min-width: 768px) {
+    @content;
   }
-  
-  @mixin desktop {
-    @media (min-width: 1280px) {
-      @content;
-    }
+}
+
+@mixin desktop {
+  @media (min-width: 1280px) {
+    @content;
   }
+}
+
+@mixin typography($family, $size, $weight, $style: 'normal') {
+  // debug log added to check for missing key
+  @debug "Check typography: family: #{$family}, size: #{$size}, weight: #{$weight}, style: #{$style} ";
+
+  font-family: get-nested($fonts, $family, "family");
+  font-weight: get-nested($fonts, $family, "weights", $weight);
+  font-size: get-nested($type-scale, "mobile", $size, "size");
+  line-height: get-nested($type-scale, "mobile", $size, "line-height");
+  font-style: get-nested($fonts, $family, "styles", $style);
+
+  @include tablet {
+    font-size: get-nested($type-scale, "tablet", $size, "size");
+    line-height: get-nested($type-scale, "tablet", $size, "line-height");
+  }
+}
+
+@mixin wordmark(){
+  font-family: "Newsreader", sans-serif;
+  font-weight: normal;
+  font-size: 5rem;
+  line-height: 5 rem;
+}

@@ -1,0 +1,106 @@
+$colors: (
+  primary: (
+    dark: #0c1e1a,
+    // primary text
+    accent: #1e6655,
+    // primary accent (CTAs and icons)
+    bg: #effaf7 // primary background,
+  ),
+  secondary: (
+    dark: #b7cec9,
+    //borders, optional text
+    light: #ffffff,
+    // alternate background
+    bg: #e4efec // alternate text, input background, optional tag background,
+  ),
+  state:
+  (
+    error: #b10606 // form field error border
+  )
+);
+
+$fonts: (
+  serif: (
+    family: (
+      "Newsreader",
+      serif
+    ),
+    weights: (
+      light: 300,
+      regular: 400
+    ),
+    styles: (
+        normal: normal,
+        italic: italic
+    )
+  ),
+  sans-serif:
+  (
+    family: (
+      "Outfit",
+      sans-serif
+    ),
+    weights: (
+      light: 300,
+      medium: 500
+    ),
+    styles: (
+        normal: normal
+    )
+  )
+);
+
+$type-scale: (
+  mobile: (
+    wordmark: (
+      size: 2rem,
+      line-height: 2rem
+    ),
+    title: (
+      size: 1.625rem,
+      line-height: 2.375rem
+    ),
+    heading: (
+      size: 1.125rem,
+      line-height: 1.875rem
+    ),
+    body: (
+      size: 0.75rem,
+      line-height: 0.9375rem
+    ),
+    small: (
+      size: 0.625rem,
+      line-height: 0.75rem
+    ),
+    label: (
+      size: 0.75rem,
+      line-height: 0.9375rem
+    ),
+  ),
+  tablet: (
+    wordmark: (
+      size: 2.5rem,
+      line-height: 2.5rem
+    ),
+    title: (
+      size: 3.25rem,
+      line-height: 4.125rem
+    ),
+    heading: (
+      size: 1.5rem,
+      line-height: 1.875rem
+    ),
+    body: (
+      size: 1.25rem,
+      line-height: 1.625rem
+    ),
+    small: (
+      size: 0.75rem,
+      line-height: 0.9375rem
+    ),
+    label: (
+      size: 0.875rem,
+      line-height: 1.0938rem
+    )
+  )
+);
