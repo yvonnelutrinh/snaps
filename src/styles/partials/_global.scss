@@ -1,38 +1,9 @@
-@use "./variables";
+@use "./variables" as *;
 @use "./mixins" as *;
 @use "./typography";
+@use "./resets" as *;
 
-* {
-  margin: 0;
-  padding: 0;
-  text-decoration: none;
-  box-sizing: border-box;
-}
-
-.wordmark {
-   @include typography('serif', 'wordmark', 'regular', 'normal')
-}
-
-.title {
-  @include typography("serif", "title", "regular", "normal");
-
-  &--italic {
-    @include typography("serif", "title", "regular", "italic");
-  }
-}
-
-.heading {
-  @include typography("sans-serif", "heading", "medium", "normal");
-}
-
-p {
-  @include typography("sans-serif", "body", "light", "normal");
-}
-
-.small-body {
-  @include typography("sans-serif", "small", "medium", "normal");
-}
-
-.label {
-  @include typography("sans-serif", "label", "medium", "normal");
+body {
+  background-color: map-get($colors, primary, bg);
+  padding: 0 1rem;
 }

@@ -29,9 +29,31 @@
   }
 }
 
-@mixin wordmark(){
-  font-family: "Newsreader", sans-serif;
-  font-weight: normal;
-  font-size: 5rem;
-  line-height: 5 rem;
+@mixin wordmark {
+  @include typography("serif", "wordmark", "regular", 'normal')
+}
+
+
+@mixin title {
+  @include typography("serif", "title", "light", "normal");
+}
+
+@mixin title-italic {
+  @include typography("serif", "title", "light", "italic");
+}
+
+@mixin heading {
+  @include typography("sans-serif", "heading", "medium", "normal");
+}
+
+@mixin body {
+  @include typography("sans-serif", "body", "light", "normal");
+}
+
+@mixin small-body {
+  @include typography("sans-serif", "small", "medium", "normal");
+}
+
+@mixin label {
+  @include typography("sans-serif", "label", "medium", "normal");
 }

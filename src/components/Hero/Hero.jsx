@@ -1,0 +1,14 @@
+export default function Hero() {
+  return (
+    <section className="hero">
+      <h2 className="hero__title">Our mission:</h2>
+      <div className="hero__copy">
+        <p className="hero__body">
+          Provide photographers a space to share photos of the neighborhoods
+          they cherish,
+        </p>
+        <p className="hero__body--italic">expressed in their unique style.</p>
+      </div>
+    </section>
+  );
+}

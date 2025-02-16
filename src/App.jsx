@@ -1,19 +1,24 @@
-import './App.scss'
+import "./App.scss";
+import FilterContainer from "./components/FilterContainer/FilterContainer";
+import Footer from "./components/Footer/Footer";
+import Header from "./components/Header/Header";
+import Hero from "./components/Hero/Hero";
+import Main from "./components/Main/Main";
 
 function App() {
   return (
     <>
-    <div>
-      <p className='wordmark'>Snaps - this should not be h1</p>
-      <p className='title'>Title or things we'll be describing - maybe h1</p>
-      <p className='title--italic'>Title or things we'll be describing in italic</p>
-      <p className='heading'>Heading</p>
-      <p>Body copy</p>
-      <p className='small-body'>Small body copy</p>
-      <p className='label'>Filter labels</p>
-    </div>
+      <Header />
+      <div>
+        <FilterContainer />
+        <div>
+          <Hero />
+          <Main />
+        </div>
+      </div>
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

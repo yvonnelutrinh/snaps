@@ -1,1 +1,234 @@
-@use "../src/styles/partials/global" as *;
+@use "../src/styles/partials/global";
+@use "../src/styles/partials/typography";
+@use "../src/styles/partials/mixins" as *;
+@use "../src/styles/partials/variables" as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+
+  &__title {
+    @include wordmark;
+  }
+}
+
+.filter {
+  &__button {
+    @include label;
+
+    font-size: 1rem; // font size increased to match mockup
+    color: map-get($colors, primary, accent);
+    border: solid 0.125rem map-get($colors, primary, accent);
+    border-radius: 2rem;
+    background-color: transparent;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    @include tablet {
+      padding: 0.6875rem 1.375rem;
+    }
+
+    &--clicked {
+      background-color: map-get($colors, primary, accent);
+      color: map-get($colors, secondary, light);
+    }
+  }
+  &__icon {
+    //this must be in svg className
+    width: 0.9375rem;
+    height: 0.6875rem;
+
+    &--clicked {
+      //TODO check BEM naming, this needs to go in path className
+      fill: map-get($colors, secondary, light);
+    }
+  }
+}
+
+.filters {
+  @include label;
+
+  display: none;
+
+  background-color: map-get($colors, secondary, bg);
+  padding: 1rem 1rem;
+  margin: 0 -1rem;
+
+  &__title {
+    @include heading;
+
+    padding: 0 0 1rem 0;
+  }
+
+  &__tags {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    @include tablet {
+      padding: 1rem;
+    }
+  }
+}
+
+// .button {
+//   @include label;
+//   color: map-get($colors, primary, accent);
+//   border: solid .125rem map-get($colors, primary, accent);
+//   border-radius: 2rem;
+//   background-color: transparent;
+//   padding: .5rem 16px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   gap: 8px;
+
+//   @include tablet {
+//     padding: .6875rem 1.375rem;
+//   }
+
+//   &--clicked {
+//     background-color: map-get($colors, primary, accent);
+//     color: map-get($colors, secondary, light);
+//   }
+// }
+
+.hero {
+  padding: 3rem 0;
+
+  &__title {
+    padding-bottom: 1.5rem;
+    @include small-body;
+  }
+  &__body {
+    @include title;
+
+    &--italic {
+      @include title-italic;
+    }
+  }
+}
+
+.main {
+  margin-bottom: 3rem;
+  @include label;
+}
+
+.photo-card {
+  border: 0.0625rem solid map-get($colors, secondary, dark);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: map-get($colors, secondary, bg);
+  margin-bottom: 1rem;
+
+  @include tablet {
+    border-radius: 0.75rem;
+  }
+
+  &__img-wrapper {
+    position: sticky;
+  }
+  &__img {
+    width: 100%;
+    height: 32vh;
+    position: relative;
+  }
+
+  &__credit {
+    right: 0;
+    bottom: 0;
+    background-color: #e4efec;
+    position: absolute;
+    padding: 0.5rem;
+    border-radius: 0.5rem 0 0 0;
+
+    @include tablet {
+      padding: 1rem;
+      border-radius: 0.75rem 0 0 0;
+    }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  padding: 0.5rem;
+
+  @include tablet {
+    padding: 1rem;
+  }
+}
+
+.tag {
+  width: fit-content;
+  padding: 0.375rem 0.5rem;
+  background-color: map-get($colors, secondary, light);
+  border-radius: 0.375rem;
+  border: 0.0625rem solid map-get($colors, secondary, dark);
+
+  @include tablet {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+  }
+  &--filled {
+    background-color: map-get($colors, secondary, dark);
+  }
+  &--clickable {
+    border: 0.0625rem solid map-get($colors, primary, accent);
+    color: map-get($colors, primary, accent);
+  }
+
+  &--clicked {
+    background-color: map-get($colors, primary, accent);
+    border: 0.0625rem solid map-get($colors, primary, accent);
+    color: map-get($colors, secondary, light);
+  }
+}
+
+.footer {
+  @include body;
+
+  // custom footer copy size to match mockup
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.125rem;
+  margin-top: 5.75rem;
+
+  &__logo {
+    @include wordmark;
+
+    padding-bottom: 2rem;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__socials {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  &__copyright {
+    display: flex;
+    flex-direction: row;
+    color: map-get($colors, secondary, bg);
+    padding: 1.5rem 0;
+    gap: 1rem;
+  }
+}
