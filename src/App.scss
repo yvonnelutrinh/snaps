@@ -144,8 +144,10 @@
       padding-right: 24rem;
     }
     &--filter-open {
+      @include desktop {
         padding-right: 0;
       }
+    }
   }
 
   &__body {
@@ -190,11 +192,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    justify-content: space-between;
   }
 
   @include desktop {
     margin: 0;
+    justify-content: start;
   }
 
   &--filter-open {
