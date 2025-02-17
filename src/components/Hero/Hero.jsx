@@ -1,8 +1,8 @@
-export default function Hero() {
+export default function Hero({filterClicked}) {
   return (
     <section className="hero">
       <h2 className="hero__title">Our mission:</h2>
-      <div className="hero__copy">
+      <div className={filterClicked ? "hero__copy hero__copy--filter-open" : "hero__copy"}>
         <p className="hero__body">
           Provide photographers a space to share photos of the neighborhoods
           they cherish,

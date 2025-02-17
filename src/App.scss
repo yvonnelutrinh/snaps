@@ -49,18 +49,21 @@
       padding: 0.5rem 1.75rem; // modified to match mockup
     }
 
-    &--clicked {
+    &--active {
       background-color: map.get($colors, primary, accent);
       color: map.get($colors, secondary, light);
     }
   }
-  &__icon {
-    //this must be in svg className
+  &__svg {
     width: 0.9375rem;
     height: 0.6875rem;
+    fill: map.get($colors, primary, dark);
+  }
 
-    &--clicked {
-      //TODO check BEM naming, this needs to go in path className
+  &__icon {
+    fill: map.get($colors, primary, accent);
+
+    &--active {
       fill: map.get($colors, secondary, light);
     }
   }
@@ -68,8 +71,6 @@
 
 .filters {
   @include label;
-
-  //   display: none;
 
   background-color: map.get($colors, secondary, bg);
   padding: 1rem 1rem;
@@ -83,6 +84,10 @@
   @include desktop {
     padding: 3rem 3rem 0 3rem;
     margin: 0 -1.5rem 0 0;
+  }
+
+  &--closed {
+    display: none;
   }
 
   &__title {
@@ -135,8 +140,11 @@
 
   &__copy {
     @include desktop {
-      padding-right: 24rem; // filter state needs padding-right: 0;
+      padding-right: 24rem;
     }
+    &--filter-open {
+        padding-right: 0;
+      }
   }
 
   &__body {
@@ -185,7 +193,13 @@
   }
 
   @include desktop {
-    margin: 0; // filter state needs margin-bottom: 3rem;
+    margin: 0;
+  }
+
+  &--filter-open {
+    @include desktop{
+        margin-bottom: 3rem;
+    }
   }
 }
 
@@ -203,7 +217,13 @@
   }
 
   @include desktop {
-    flex-basis: 32%; // filter state needs flex-basis: 48.51%;
+    flex-basis: 32%;
+  }
+
+  &--filter-open {
+    @include desktop {
+        flex-basis: 48.4%;
+    }
   }
 
   &__img-wrapper {
@@ -251,6 +271,8 @@
 }
 
 .tag {
+  @include label;
+
   width: fit-content;
   padding: 0.375rem 0.5rem;
   background-color: map.get($colors, secondary, light);
@@ -267,7 +289,7 @@
     border-radius: 0.75rem;
   }
 
-  &--filled {
+  &--selected {
     background-color: map.get($colors, secondary, dark);
   }
 
