@@ -21,18 +21,26 @@ export default function Footer() {
           </ul>
         </nav>
         <div className="footer__socials">
-          <img src={facebook} alt="facebook" />
-          <img src={twitter} alt="x/twitter" />
-          <img src={instagram} alt="instagram" />
-          <img src={pinterest} alt="pinterest" />
+          <a href="https://www.facebook.com/" target="_blank">
+            <img src={facebook} alt="facebook" />
+          </a>
+          <a href="https://www.x.com/" target="_blank">
+            <img src={twitter} alt="x/twitter" />
+          </a>
+          <a href="https://www.instagram.com/" target="_blank">
+            <img src={instagram} alt="instagram" />
+          </a>
+          <a href="https://www.pinterest.com/" target="_blank">
+            <img src={pinterest} alt="pinterest" />
+          </a>
         </div>
       </section>
-        <ul className="footer__copyright">
-          <li>© 2024 Snaps</li>
-          <li>. Terms</li>
-          <li>Privacy</li>
-          <li>Cookies</li>
-        </ul>
+      <ul className="footer__copyright">
+        <li>© 2024 Snaps</li>
+        <li>. Terms</li>
+        <li>Privacy</li>
+        <li>Cookies</li>
+      </ul>
     </footer>
   );
 }

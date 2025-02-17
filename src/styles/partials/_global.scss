@@ -1,8 +1,7 @@
 @use "sass:map";
 @use "./variables" as *;
 @use "./mixins" as *;
-@use "./typography";
-@use "./resets" as *;
+@use "./resets";
 
 body {
   background-color: map.get($colors, primary, bg);

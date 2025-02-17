@@ -1,17 +1,13 @@
 $colors: (
   primary: (
-    dark: #0c1e1a,
-    // primary text
-    accent: #1e6655,
-    // primary accent (CTAs and icons)
+    dark: #0c1e1a, // primary text
+    accent: #1e6655, // primary accent (CTAs and icons)
     bg: #effaf7 // primary background,
   ),
   secondary: (
-    dark: #b7cec9,
-    //borders, optional text
-    light: #ffffff,
-    // alternate background
-    bg: #e4efec // alternate text, input background, optional tag background,
+    dark: #b7cec9, //borders, optional text
+    light: #ffffff, // alternate background
+    bg: #e4efec // alternate text, input background, optional tag background
   ),
   state:
   (

@@ -1,6 +1,7 @@
 @use "./variables" as *;
 @use "./functions" as *;
 
+// mixins for breakpoints
 @mixin tablet {
   @media (min-width: 768px) {
     @content;
@@ -13,10 +14,8 @@
   }
 }
 
-@mixin typography($family, $size, $weight, $style: 'normal') {
-  // debug log added to check for missing key
-  // @debug "Check typography: family: #{$family}, size: #{$size}, weight: #{$weight}, style: #{$style} ";
-
+// function that retrieves all typography values from variables partial
+@mixin typography($family, $size, $weight, $style: "normal") {
   font-family: get-nested($fonts, $family, "family");
   font-weight: get-nested($fonts, $family, "weights", $weight);
   font-size: get-nested($type-scale, "mobile", $size, "size");
@@ -29,10 +28,10 @@
   }
 }
 
+// mixins to retrieve font values based on style name
 @mixin wordmark {
-  @include typography("serif", "wordmark", "regular", 'normal')
+  @include typography("serif", "wordmark", "regular", "normal");
 }
-
 
 @mixin title {
   @include typography("serif", "title", "light", "normal");

@@ -20,7 +20,10 @@ function App() {
 
   return (
     <>
-      <Header filterClicked={filterClicked} setFilterClicked={setFilterClicked} />
+      <Header
+        filterClicked={filterClicked}
+        setFilterClicked={setFilterClicked}
+      />
       <div className="content">
         <FilterContainer
           selectedFilters={selectedFilters}
@@ -28,8 +31,11 @@ function App() {
           filterClicked={filterClicked}
         />
         <div className="content__hero-main">
-          <Hero filterClicked={filterClicked}/>
-          <Main filterClicked={filterClicked} selectedFilters={selectedFilters}/>
+          <Hero filterClicked={filterClicked} />
+          <Main
+            filterClicked={filterClicked}
+            selectedFilters={selectedFilters}
+          />
         </div>
       </div>
       <Footer />
