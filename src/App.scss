@@ -5,8 +5,10 @@
 @use "../src/styles/partials/resets";
 
 body {
+  max-width: 1920px; // constrain width of page to prevent infinite scaling
   background-color: map.get($colors, primary, bg);
   padding: 0 1rem;
+  justify-self: center;
 
   @include tablet{
     padding: 0 1.5rem;
@@ -14,13 +16,18 @@ body {
 }
 
 .content {
+  // max-width: 1920px;
+
   @include desktop {
     display: flex;
     flex-direction: row-reverse;
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   &__hero-main {
-    flex-basis: 360vw;
+    @include desktop{
+    flex-basis: 288rem;
+    }
   }
 }
+
