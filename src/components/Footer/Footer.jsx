@@ -27,20 +27,12 @@ export default function Footer() {
           <img src={pinterest} alt="pinterest" />
         </div>
       </section>
-      {/* <div className="footer__socials">
-        <img src={facebook} alt="facebook" />
-        <img src={twitter} alt="x/twitter" />
-        <img src={instagram} alt="instagram" />
-        <img src={pinterest} alt="pinterest" />
-      </div> */}
-      <div>
         <ul className="footer__copyright">
           <li>© 2024 Snaps</li>
           <li>. Terms</li>
           <li>Privacy</li>
           <li>Cookies</li>
         </ul>
-      </div>
     </footer>
   );
 }
