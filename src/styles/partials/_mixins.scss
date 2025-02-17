@@ -1,13 +1,58 @@
-@use "./variables";
+@use "./variables" as *;
+@use "./functions" as *;
 
+// mixins for breakpoints
 @mixin tablet {
-    @media (min-width: 768px) {
-      @content;
-    }
+  @media (min-width: 768px) {
+    @content;
   }
-  
-  @mixin desktop {
-    @media (min-width: 1280px) {
-      @content;
-    }
+}
+
+@mixin desktop {
+  @media (min-width: 1280px) {
+    @content;
   }
+}
+
+// function that retrieves all typography values from variables partial
+@mixin typography($family, $size, $weight, $style: "normal") {
+  font-family: get-nested($fonts, $family, "family");
+  font-weight: get-nested($fonts, $family, "weights", $weight);
+  font-size: get-nested($type-scale, "mobile", $size, "size");
+  line-height: get-nested($type-scale, "mobile", $size, "line-height");
+  font-style: get-nested($fonts, $family, "styles", $style);
+
+  @include tablet {
+    font-size: get-nested($type-scale, "tablet", $size, "size");
+    line-height: get-nested($type-scale, "tablet", $size, "line-height");
+  }
+}
+
+// mixins to retrieve font values based on style name
+@mixin wordmark {
+  @include typography("serif", "wordmark", "regular", "normal");
+}
+
+@mixin title {
+  @include typography("serif", "title", "light", "normal");
+}
+
+@mixin title-italic {
+  @include typography("serif", "title", "light", "italic");
+}
+
+@mixin heading {
+  @include typography("sans-serif", "heading", "medium", "normal");
+}
+
+@mixin body {
+  @include typography("sans-serif", "body", "light", "normal");
+}
+
+@mixin small-body {
+  @include typography("sans-serif", "small", "medium", "normal");
+}
+
+@mixin label {
+  @include typography("sans-serif", "label", "medium", "normal");
+}

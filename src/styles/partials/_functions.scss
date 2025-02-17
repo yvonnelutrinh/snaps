@@ -1,0 +1,14 @@
+@use "sass:map";
+@use "sass:meta";
+
+//function to retrieve values from nested variable maps
+@function get-nested($map, $keys...) {
+  @each $key in $keys {
+    @if meta.type-of($map) != "map" or not map.has-key($map, $key) {
+      @warn "Error: get-nested() `#{$key}` not found in map. Returning null."; //error checking
+      @return null;
+    }
+    $map: map.get($map, $key); // value of map re-assigned to key value
+  }
+  @return $map;
+}
