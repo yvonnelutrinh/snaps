@@ -7,7 +7,7 @@ export default function Hero() {
           Provide photographers a space to share photos of the neighborhoods
           they cherish,
         </p>
-        <p className="hero__body--italic">expressed in their unique style.</p>
+        <em className="hero__body--italic"> expressed in their unique style.</em>
       </div>
     </section>
   );

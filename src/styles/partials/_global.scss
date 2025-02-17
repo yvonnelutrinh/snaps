@@ -1,9 +1,14 @@
+@use "sass:map";
 @use "./variables" as *;
 @use "./mixins" as *;
 @use "./typography";
 @use "./resets" as *;
 
 body {
-  background-color: map-get($colors, primary, bg);
+  background-color: map.get($colors, primary, bg);
   padding: 0 1rem;
+
+  @include tablet{
+    padding: 0 1.5rem;
+  }
 }

@@ -5,6 +5,13 @@ export default function Main() {
     <main className="main">
       <PhotoCard />
       <PhotoCard />
+      <PhotoCard />
+      <PhotoCard />
+      <PhotoCard />
+      <PhotoCard />
+      <PhotoCard />
+      <PhotoCard />
+      <PhotoCard />
     </main>
   );
 }

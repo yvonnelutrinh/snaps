@@ -15,7 +15,7 @@
 
 @mixin typography($family, $size, $weight, $style: 'normal') {
   // debug log added to check for missing key
-  @debug "Check typography: family: #{$family}, size: #{$size}, weight: #{$weight}, style: #{$style} ";
+  // @debug "Check typography: family: #{$family}, size: #{$size}, weight: #{$weight}, style: #{$style} ";
 
   font-family: get-nested($fonts, $family, "family");
   font-weight: get-nested($fonts, $family, "weights", $weight);

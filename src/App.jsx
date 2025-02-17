@@ -9,9 +9,9 @@ function App() {
   return (
     <>
       <Header />
-      <div>
+      <div className="content">
         <FilterContainer />
-        <div>
+        <div className="content__hero-main">
           <Hero />
           <Main />
         </div>
