@@ -1,0 +1,27 @@
+@use "sass:map";
+@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/variables" as *;
+
+.photo-card {
+  border: 0.0625rem solid map.get($colors, secondary, dark);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: map.get($colors, secondary, bg);
+  margin-bottom: 1rem;
+
+  @include tablet {
+    border-radius: 0.75rem;
+    flex-basis: 48.325%;
+    margin-bottom: 0;
+  }
+
+  @include desktop {
+    flex-basis: 32%;
+  }
+
+  &--filter-open {
+    @include desktop {
+      flex-basis: 48.4%;
+    }
+  }
+}

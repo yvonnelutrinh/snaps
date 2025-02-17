@@ -1,4 +1,6 @@
 import tags from "../../data/tags.json";
+import Tag from "../Tag/Tag";
+import "./FilterContainer.scss";
 
 export default function FilterContainer({
   selectedFilters,
@@ -11,21 +13,9 @@ export default function FilterContainer({
       <div className="filters__tags">
         {tags.map((tag, key) =>
           selectedFilters.includes(tag) ? (
-            <button
-              onClick={() => updateFilters(tag)}
-              className="tag tag--filter-clicked"
-              key={key}
-            >
-              {tag}
-            </button>
+            <Tag clicked tag={tag} updateFilters={updateFilters} key={key} />
           ) : (
-            <button
-              onClick={() => updateFilters(tag)}
-              className="tag tag--filter"
-              key={key}
-            >
-              {tag}
-            </button>
+            <Tag tag={tag} updateFilters={updateFilters} key={key} />
           )
         )}
       </div>

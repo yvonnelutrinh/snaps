@@ -2,6 +2,7 @@ import facebook from "../../assets/images/Facebook.svg";
 import twitter from "../../assets/images/X_twitter.svg";
 import instagram from "../../assets/images/Instagram.svg";
 import pinterest from "../../assets/images/Pinterest.svg";
+import "./Footer.scss";
 
 export default function Footer() {
   return (

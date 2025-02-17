@@ -1,5 +1,6 @@
 import PhotoCard from "../PhotoCard/PhotoCard";
 import photos from "../../data/photos.json";
+import "./Main.scss";
 
 export default function Main({ filterClicked, selectedFilters }) {
   return (

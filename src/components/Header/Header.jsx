@@ -1,4 +1,5 @@
 import FilterButton from "../FilterButton/FilterButton";
+import "./Header.scss";
 
 export default function Header({ filterClicked, setFilterClicked }) {
   return (
