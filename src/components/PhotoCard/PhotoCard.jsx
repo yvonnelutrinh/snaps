@@ -1,5 +1,6 @@
 import Image from "../Image/Image";
 import TagsContainer from "../TagsContainer/TagsContainer";
+import "./PhotoCard.scss";
 
 export default function PhotoCard({ filterClicked, photo, selectedFilters }) {
   return (

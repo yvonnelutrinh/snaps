@@ -1,3 +1,5 @@
+import "./Hero.scss";
+
 export default function Hero({ filterClicked }) {
   return (
     <section className="hero">

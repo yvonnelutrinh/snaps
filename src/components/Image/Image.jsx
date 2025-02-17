@@ -1,4 +1,5 @@
 import Credit from "../Credit/Credit";
+import "./Image.scss";
 
 export default function Image({ source, credit, alt }) {
   return (

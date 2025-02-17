@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./FilterButton.scss";
 
 export default function FilterButton({ filterClicked, setFilterClicked }) {
   const [filterHovered, setFilterHovered] = useState(false);

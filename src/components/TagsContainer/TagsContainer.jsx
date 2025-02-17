@@ -1,4 +1,5 @@
 import Tag from "../Tag/Tag";
+import "./TagsContainer.scss";
 
 export default function TagsContainer({ tags, selectedFilters }) {
   return (
