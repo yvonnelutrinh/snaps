@@ -1,8 +1,26 @@
 import PhotoCard from "../PhotoCard/PhotoCard";
-import photos from "../../data/photos.json";
 import "./Main.scss";
+import axios from "axios";
+import { BASE_URL, API_KEY } from "../../main";
+import { useEffect, useState } from "react";
 
 export default function Main({ filterClicked, selectedFilters }) {
+  const [photos, setPhotos] = useState([]);
+
+  useEffect(() => {
+    const getPhotos = async () => {
+      try {
+        const response = await axios.get(
+          `${BASE_URL}/photos?api_key=${API_KEY}`
+        );
+        setPhotos(response.data);
+      } catch (error) {
+        console.log("Error:", error);
+      }
+    };
+    getPhotos();
+  }, []);
+
   return (
     <main className={filterClicked ? "main main--filter-open" : "main"}>
       {photos.map((photo) => {

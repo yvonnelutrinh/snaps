@@ -5,6 +5,7 @@ import Header from "./components/Header/Header";
 import Hero from "./components/Hero/Hero";
 import Main from "./components/Main/Main";
 import { useState } from "react";
+import Comments from "./components/Comments/Comments";
 
 function App() {
   const [filterClicked, setFilterClicked] = useState(false);
@@ -20,6 +21,7 @@ function App() {
 
   return (
     <>
+    <Comments />
       <Header
         filterClicked={filterClicked}
         setFilterClicked={setFilterClicked}
