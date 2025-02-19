@@ -1,11 +1,10 @@
 import "./App.scss";
-import FilterContainer from "./components/FilterContainer/FilterContainer";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
-import Hero from "./components/Hero/Hero";
-import Main from "./components/Main/Main";
 import { useState } from "react";
-import Comments from "./components/Comments/Comments";
+import HomePage from "./pages/HomePage/HomePage";
+import PhotoDetails from "./pages/PhotoDetails/PhotoDetails";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function App() {
   const [filterClicked, setFilterClicked] = useState(false);
@@ -20,28 +19,27 @@ function App() {
   }
 
   return (
-    <>
-    <Comments />
+    <BrowserRouter>
       <Header
         filterClicked={filterClicked}
         setFilterClicked={setFilterClicked}
       />
-      <div className="content">
-        <FilterContainer
-          selectedFilters={selectedFilters}
-          updateFilters={updateFilters}
-          filterClicked={filterClicked}
+      <Routes>
+        <Route
+          path=""
+          element={
+            <HomePage
+              selectedFilters={selectedFilters}
+              updateFilters={updateFilters}
+              filterClicked={filterClicked}
+            />
+          }
         />
-        <div className="content__hero-main">
-          <Hero filterClicked={filterClicked} />
-          <Main
-            filterClicked={filterClicked}
-            selectedFilters={selectedFilters}
-          />
-        </div>
-      </div>
+        <Route path="/photos/:photoId" element={<PhotoDetails />} />
+        <Route path="*" element={<div><p>Page does not exist!</p></div>} />
+      </Routes>
       <Footer />
-    </>
+    </BrowserRouter>
   );
 }
 

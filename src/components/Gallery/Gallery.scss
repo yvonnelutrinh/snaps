@@ -1,8 +1,7 @@
 @use "../../styles/partials/mixins" as *;
 
-.main {
+.gallery {
   margin-bottom: 3rem;
-  @include label;
 
   @include tablet {
     display: flex;

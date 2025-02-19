@@ -2,6 +2,8 @@
 @use "../../styles/partials/mixins" as *;
 @use "../../styles/partials/variables" as *;
 
+//TODO fix footer desktop flex for photodetails page - width too narrow, compressing columns
+
 .footer {
   @include body;
 
@@ -23,19 +25,22 @@
     }
   }
 
-  &__logo {
-    @include wordmark;
-    font-weight: 300; //reduced to match mockup
-
+  &__logo-wrapper {
     padding-bottom: 2.5rem;
-
     @include tablet {
       flex: 1 0 50%;
       padding-bottom: 0;
     }
   }
 
+  &__logo {
+    @include wordmark;
+    font-weight: 300; //reduced to match mockup
+  }
+
   &__nav {
+    @include label;
+
     display: flex;
     flex-direction: column;
     gap: 1.5rem;

@@ -4,6 +4,8 @@
 
 .photo-card {
   &__credit {
+    @include label;
+    
     right: 0;
     bottom: 0;
     background-color: map.get($colors, secondary, bg);

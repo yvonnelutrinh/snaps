@@ -1,10 +1,11 @@
 import PhotoCard from "../PhotoCard/PhotoCard";
-import "./Main.scss";
+import "./Gallery.scss";
 import axios from "axios";
 import { BASE_URL, API_KEY } from "../../main";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
-export default function Main({ filterClicked, selectedFilters }) {
+export default function Gallery({ filterClicked, selectedFilters }) {
   const [photos, setPhotos] = useState([]);
 
   useEffect(() => {
@@ -22,7 +23,9 @@ export default function Main({ filterClicked, selectedFilters }) {
   }, []);
 
   return (
-    <main className={filterClicked ? "main main--filter-open" : "main"}>
+    <main
+      className={filterClicked ? "gallery gallery--filter-open" : "gallery"}
+    >
       {photos.map((photo) => {
         if (selectedFilters.length === 0) {
           return (
