@@ -5,6 +5,8 @@ import { useState } from "react";
 import HomePage from "./pages/HomePage/HomePage";
 import PhotoDetails from "./pages/PhotoDetails/PhotoDetails";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import ErrorPage from "./pages/ErrorPage/ErrorPage";
 
 function App() {
   const [filterClicked, setFilterClicked] = useState(false);
@@ -20,13 +22,14 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Header
         filterClicked={filterClicked}
         setFilterClicked={setFilterClicked}
       />
       <Routes>
         <Route
-          path=""
+          path= ""
           element={
             <HomePage
               selectedFilters={selectedFilters}
@@ -36,7 +39,7 @@ function App() {
           }
         />
         <Route path="/photos/:photoId" element={<PhotoDetails />} />
-        <Route path="*" element={<div><p>Page does not exist!</p></div>} />
+        <Route path="*" element={<ErrorPage />} />
       </Routes>
       <Footer />
     </BrowserRouter>
