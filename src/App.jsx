@@ -38,7 +38,7 @@ function App() {
             />
           }
         />
-        <Route path="/photos/:photoId" element={<PhotoDetails />} />
+        <Route path="/photo/:photoId" element={<PhotoDetails />} />
         <Route path="*" element={<ErrorPage />} />
       </Routes>
       <Footer />

@@ -3,12 +3,11 @@ import PhotoCard from "../../components/PhotoCard/PhotoCard";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { BASE_URL, API_KEY } from "../../main";
+import Comments from "../../components/Comments/Comments";
 
 export default function PhotoDetails() {
   const { photoId } = useParams();
   const [selectedPhoto, setSelectedPhoto] = useState({});
-  console.log(photoId);
-  //   const photoId = params.photoId;
 
   useEffect(() => {
     const getPhoto = async () => {
@@ -27,6 +26,7 @@ export default function PhotoDetails() {
   return (
     <>
       <PhotoCard photo={selectedPhoto} />
+      <Comments photoId={photoId}/>
     </>
   );
 }
