@@ -11,7 +11,7 @@
 
   @include desktop {
     margin: 0;
-    justify-content: start;
+    justify-content: space-between;
   }
 
   &--filter-open {

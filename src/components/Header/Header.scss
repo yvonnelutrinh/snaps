@@ -3,7 +3,7 @@
 .header {
   display: flex;
   justify-content: space-between;
-  padding: 1.75rem 0; //increased to match mockup
+  padding: 1.75rem 0;
   justify-self: normal;
 
   @include tablet {
@@ -12,6 +12,5 @@
 
   &__title {
     @include wordmark;
-    font-weight: 300; //modified to match mockup
   }
 }

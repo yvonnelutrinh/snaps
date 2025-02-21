@@ -35,7 +35,6 @@
 
   &__logo {
     @include wordmark;
-    font-weight: 300; //reduced to match mockup
   }
 
   &__nav {

@@ -5,7 +5,6 @@
 @use "../src/styles/partials/resets";
 
 body {
-  max-width: 1920px; // constrain width of page to prevent infinite scaling
   background-color: map.get($colors, primary, bg);
   padding: 0 1rem;
   justify-self: center;
@@ -13,5 +12,10 @@ body {
 
   @include tablet {
     padding: 0 1.5rem;
+  }
+
+  @include desktop{
+    margin: auto;
+    max-width: 120rem; // constrain max-width to prevent infinite scaling on large screens
   }
 }
