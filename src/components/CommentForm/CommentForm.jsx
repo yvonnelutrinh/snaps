@@ -1,4 +1,6 @@
 import { useState } from "react";
+import "./CommentForm.scss";
+
 //TODO: form submit console: [Violation] 'submit' handler took 1519ms
 
 export default function Commentsform({ photoId, postComment }) {
@@ -43,28 +45,30 @@ export default function Commentsform({ photoId, postComment }) {
 
   return (
     <>
-      <form onSubmit={handleFormSubmit}>
-        <label>
-          Name:{" "}
+      <form onSubmit={handleFormSubmit} className="form">
+        <label className="form__label">
+          Name{" "}
           <input
             type="text"
             name="name"
             onChange={handleInputChange}
             value={formValues.name}
             onBlur={handleInputBlur}
+            className="form__input"
           />
         </label>
-        <label>
-          Comment:{" "}
+        <label className="form__label">
+          Comment{" "}
           <input
             type="textarea"
             name="comment"
             onChange={handleInputChange}
             value={formValues.comment}
             onBlur={handleInputBlur}
+            className="form__input"
           />
         </label>
-        <button type="submit">Submit</button>
+        <button type="submit" className="form__button">Submit</button>
       </form>
     </>
   );

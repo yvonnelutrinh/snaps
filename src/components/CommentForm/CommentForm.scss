@@ -1,0 +1,48 @@
+@use "../../styles/partials/mixins" as *;
+@use "../../styles/partials/variables" as *;
+@use "sass:map";
+
+.form {
+  @include label;
+
+  &__label {
+    display: block;
+    margin-top: .5rem;
+  }
+  &__input {
+    display: block;
+    min-height: 1.875rem;
+    min-width: 17.5rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+
+    border: 0.125rem solid map.get($colors, secondary, dark);
+
+    @include tablet {
+      min-height: 2.5rem;
+      padding: 0.5rem 1rem;
+    }
+
+    &--active {
+      border: 0.125rem solid map.get($colors, primary, accent);
+    }
+
+    &--error {
+      border: 0.125rem solid map.get($colors, state, error);
+    }
+  }
+
+  &__button {
+    @include label;
+    background-color: map.get($colors, primary, accent);
+    color: map.get($colors, secondary, light);
+    border: none;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    margin-top: .5rem;
+
+    @include tablet{
+        padding: .6875rem 1.375rem; 
+    }
+  }
+}

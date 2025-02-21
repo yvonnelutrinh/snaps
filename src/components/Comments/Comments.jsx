@@ -1,7 +1,8 @@
 import axios from "axios";
 import { BASE_URL, API_KEY } from "../../main";
 import { useEffect, useState } from "react";
-import CommentsForm from "../CommentsForm/CommentsForm";
+import CommentsForm from "../CommentForm/CommentForm";
+import "./Comments.scss";
 
 export default function Comments({ photoId }) {
   const [comments, setComments] = useState([]);
