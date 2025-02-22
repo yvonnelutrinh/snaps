@@ -15,7 +15,7 @@ export default function Comments({ photoId }) {
         );
         const commentList = response.data.sort((commentA, commentB) =>
           commentA.timestamp < commentB.timestamp ? 1 : -1
-      )
+        );
         setComments(commentList);
       } catch (error) {
         console.log("Error:", error);
@@ -30,7 +30,7 @@ export default function Comments({ photoId }) {
         `${BASE_URL}/photos/${photoId}/comments?api_key=${API_KEY}`,
         { name, comment }
       );
-      setComments([newComment.data, ...comments])
+      setComments([newComment.data, ...comments]);
     } catch (error) {
       console.log("Error:", error);
     }
@@ -39,19 +39,26 @@ export default function Comments({ photoId }) {
   return (
     <>
       <CommentsForm photoId={photoId} postComment={postComment} />
-      <div>
-        <p>Comments: {comments.length}</p>
+      <div className="comments">
+        <h2 className="comments__counter">
+          {comments.length}{" "}
+          {comments.length > 1 || comments.length === 0
+            ? "Comments"
+            : "Comment"}
+        </h2>
         {comments.map((comment, key) => (
-          <div key={key}>
-            <p>{comment.name}</p>
-            <p>
-              {new Date(comment.timestamp).toLocaleDateString("en-US", {
-                month: "2-digit",
-                day: "2-digit",
-                year: "numeric",
-              })}
-            </p>
-            <p>{comment.comment}</p>
+          <div key={key} className="comments__entry">
+            <div className="comments__header">
+              <p>{comment.name}</p>
+              <p>
+                {new Date(comment.timestamp).toLocaleDateString("en-US", {
+                  month: "2-digit",
+                  day: "2-digit",
+                  year: "numeric",
+                })}
+              </p>
+            </div>
+            <p className="comments__content">{comment.comment}</p>
           </div>
         ))}
       </div>

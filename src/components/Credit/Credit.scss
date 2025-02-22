@@ -7,7 +7,7 @@
     @include label;
     
     right: 0;
-    bottom: .1875rem;
+    bottom: 0;
     background-color: map.get($colors, secondary, bg);
     position: absolute;
     padding: 0.5rem;
@@ -17,7 +17,7 @@
     @include tablet {
       border-radius: 0.75rem 0 0 0;
       padding: 0.625rem 0.75rem;
-      bottom: .375rem;
+      bottom: 0;
     }
   }
 }

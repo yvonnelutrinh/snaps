@@ -1,6 +1,5 @@
 import "./App.scss";
 import Footer from "./components/Footer/Footer";
-import Header from "./components/Header/Header";
 import { useState } from "react";
 import HomePage from "./pages/HomePage/HomePage";
 import PhotoDetails from "./pages/PhotoDetails/PhotoDetails";
@@ -23,18 +22,15 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Header
-        filterClicked={filterClicked}
-        setFilterClicked={setFilterClicked}
-      />
       <Routes>
         <Route
-          path= ""
+          path=""
           element={
             <HomePage
               selectedFilters={selectedFilters}
               updateFilters={updateFilters}
               filterClicked={filterClicked}
+              setFilterClicked={setFilterClicked}
             />
           }
         />

@@ -1,2 +1,39 @@
 @use "../../styles/partials/mixins" as *;
 @use "../../styles/partials/variables" as *;
+@use "sass:map";
+
+.comments {
+  @include body;
+
+  font-weight: 500;
+
+  &__counter {
+    font-weight: inherit;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    padding: 1.5rem 0 .75rem 0;
+  }
+
+  &__entry {
+    border-top: 1.5px solid map.get($colors, secondary, dark);
+  }
+
+  &__header {
+    color: map.get($colors, primary, accent);
+    display: flex;
+    justify-content: space-between;
+    padding-top: .75rem;
+  }
+
+  &__name {
+  }
+
+  &__date {
+  }
+
+  &__content {
+    padding: .75rem 0;
+    font-size: .875rem;
+    line-height: 1.125rem;
+  }
+}

@@ -3,6 +3,7 @@
 .photo-card {
   &__img-wrapper {
     position: sticky;
+    line-height: 0;
   }
 
   &__img {

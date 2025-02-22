@@ -1,5 +1,5 @@
 import Image from "../Image/Image";
-import TagsContainer from "../TagsContainer/TagsContainer";
+import PhotoData from "../PhotoData/PhotoData";
 import "./PhotoCard.scss";
 
 export default function PhotoCard({ filterClicked, photo, selectedFilters }) {
@@ -15,8 +15,9 @@ export default function PhotoCard({ filterClicked, photo, selectedFilters }) {
           credit={photo.photographer}
           alt={photo.photoDescription}
           id={photo.id}
+          link={true}
         />
-        <TagsContainer tags={photo.tags} selectedFilters={selectedFilters} />
+        <PhotoData tags={photo.tags} selectedFilters={selectedFilters} />
       </div>
     </>
   );

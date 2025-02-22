@@ -1,9 +1,10 @@
 import { useParams } from "react-router-dom";
-import PhotoCard from "../../components/PhotoCard/PhotoCard";
+import PhotoDetailsCard from "../../components/PhotoDetailsCard/PhotoDetailsCard";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { BASE_URL, API_KEY } from "../../main";
 import Comments from "../../components/Comments/Comments";
+import Header from "../../components/Header/Header";
 
 export default function PhotoDetails() {
   const { photoId } = useParams();
@@ -25,8 +26,9 @@ export default function PhotoDetails() {
 
   return (
     <>
-      <PhotoCard photo={selectedPhoto} />
-      <Comments photoId={photoId}/>
+      <Header />
+      <PhotoDetailsCard photo={selectedPhoto} />
+      <Comments photoId={photoId} />
     </>
   );
 }

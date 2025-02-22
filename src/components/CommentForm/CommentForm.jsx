@@ -59,13 +59,13 @@ export default function Commentsform({ photoId, postComment }) {
         </label>
         <label className="form__label">
           Comment{" "}
-          <input
+          <textarea
             type="textarea"
             name="comment"
             onChange={handleInputChange}
             value={formValues.comment}
             onBlur={handleInputBlur}
-            className="form__input"
+            className="form__input form__input--long"
           />
         </label>
         <button type="submit" className="form__button">Submit</button>
