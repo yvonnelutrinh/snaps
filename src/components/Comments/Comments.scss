@@ -4,14 +4,22 @@
 
 .comments {
   @include body;
-
   font-weight: 500;
 
+  @include desktop {
+    margin: 0 auto;
+    width: 62.5vw;
+  }
+  
   &__counter {
     font-weight: inherit;
-    font-size: .875rem;
+    font-size: 0.875rem;
     line-height: 1.25rem;
-    padding: 1.5rem 0 .75rem 0;
+    padding: 1.5rem 0 0.75rem 0;
+
+    @include tablet {
+      @include body;
+    }
   }
 
   &__entry {
@@ -22,18 +30,22 @@
     color: map.get($colors, primary, accent);
     display: flex;
     justify-content: space-between;
-    padding-top: .75rem;
-  }
+    padding-top: 0.75rem;
 
-  &__name {
-  }
-
-  &__date {
+    @include tablet {
+      @include label;
+      padding-top: 1.25rem;
+    }
   }
 
   &__content {
-    padding: .75rem 0;
-    font-size: .875rem;
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
     line-height: 1.125rem;
+
+    @include tablet {
+      @include body;
+      padding: 1rem 0;
+    }
   }
 }

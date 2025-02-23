@@ -18,7 +18,7 @@ export default function FilterContainer({
         const response = await axios.get(`${BASE_URL}/tags?api_key=${API_KEY}`);
         setTags(response.data);
       } catch (error) {
-        console.log("Error:", error);
+        console.error("Error:", error);
       }
     };
     getTags();

@@ -16,7 +16,7 @@ export default function Gallery({ filterClicked, selectedFilters }) {
         );
         setPhotos(response.data);
       } catch (error) {
-        console.log("Error:", error);
+        console.error("Error:", error);
       }
     };
     getPhotos();

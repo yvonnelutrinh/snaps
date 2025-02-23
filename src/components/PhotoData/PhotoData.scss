@@ -12,7 +12,7 @@
     padding: 1rem;
 
     @include tablet {
-      padding: 0.75rem 1rem; //decreased top bottom padding to match mockup
+      padding: 0.75rem 1rem;
       flex-wrap: wrap;
     }
 
@@ -20,7 +20,11 @@
       @include tablet {
         padding: 1.5rem 2rem;
         gap: 1.5rem;
-        padding: 1.5rem 2rem 2rem 2rem;
+        padding: 2rem 2rem 2rem 2rem;
+      }
+
+      @include desktop {
+        gap: 2rem;
       }
     }
   }
@@ -34,10 +38,10 @@
 
     @include tablet {
       flex-wrap: nowrap;
-      padding: 0 2rem 1.5rem 2rem;
+      padding: 0 2rem 2rem 2rem;
       align-items: center;
-      font-size: 1.25rem;
-      line-height: 1.625rem;
+      font-size: 1.375rem;
+      line-height: 1.75rem;
     }
   }
 

@@ -1,7 +1,7 @@
 import axios from "axios";
 import { BASE_URL, API_KEY } from "../../main";
 import { useEffect, useState } from "react";
-import CommentsForm from "../CommentForm/CommentForm";
+import CommentForm from "../CommentForm/CommentForm";
 import "./Comments.scss";
 
 export default function Comments({ photoId }) {
@@ -18,7 +18,7 @@ export default function Comments({ photoId }) {
         );
         setComments(commentList);
       } catch (error) {
-        console.log("Error:", error);
+        console.error("Error:", error);
       }
     };
     getComments();
@@ -32,13 +32,13 @@ export default function Comments({ photoId }) {
       );
       setComments([newComment.data, ...comments]);
     } catch (error) {
-      console.log("Error:", error);
+      console.error("Error:", error);
     }
   };
 
   return (
     <>
-      <CommentsForm photoId={photoId} postComment={postComment} />
+      <CommentForm postComment={postComment} />
       <div className="comments">
         <h2 className="comments__counter">
           {comments.length}{" "}

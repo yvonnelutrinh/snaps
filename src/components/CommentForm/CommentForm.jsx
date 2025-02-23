@@ -1,27 +1,27 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./CommentForm.scss";
 
-//TODO: form submit console: [Violation] 'submit' handler took 1519ms
-
-export default function Commentsform({ photoId, postComment }) {
-
+export default function Commentsform({ postComment }) {
   const [formValues, setFormValues] = useState({
     name: "",
     comment: "",
   });
 
-  const handleFormSubmit = (event) => {
-    event.preventDefault();
-    if (isFormValid()) {
-      postComment(formValues.name, formValues.comment);
-      alert("Comment submitted"); // if form is valid, postComment to api
-      setFormValues({
-        name: "",
-        comment: "",
-      });
-    } else {
-      alert("Comment submission failed, there is an error in your input");
-    }
+  // active state to track when users are on the input
+  const [active, setActive] = useState({
+    name: false,
+    comment: false,
+  });
+
+  //touched state to track whether users have interacted with input
+  const [touched, setTouched] = useState({
+    name: false,
+    comment: false,
+  });
+
+  const handleOnFocus = (event) => {
+    const { name } = event.target;
+    setActive((prev) => ({ ...prev, [name]: true }));
   };
 
   const handleInputChange = (event) => {
@@ -29,20 +29,56 @@ export default function Commentsform({ photoId, postComment }) {
     setFormValues({ ...formValues, [name]: value });
   };
 
-  // clean input values when user clicks away
+  // clean input values and active state when user clicks away
   const handleInputBlur = (event) => {
     const { name, value } = event.target;
     setFormValues({ ...formValues, [name]: value.trim() });
+    setActive((prev) => ({ ...prev, [name]: false }));
+    setTouched((prev) => ({ ...prev, [name]: true }));
   };
+
+  // Refs to focus on invalid fields
+  const nameRef = useRef(null);
+  const commentRef = useRef(null);
 
   // validation functions
   const validateName = (name) => name.length > 0;
   const validateComment = (comment) => comment.length > 0;
 
-  const isFormValid = () => {
-    return validateName(formValues.name) && validateComment(formValues.comment);
+  const isFieldValid = (name) => {
+    switch (name) {
+      case "name":
+        return validateName(formValues.name);
+      case "comment":
+        return validateComment(formValues.comment);
+      default:
+        return true;
+    }
   };
 
+  const handleFormSubmit = (event) => {
+    event.preventDefault();
+
+    if (isFieldValid("name") && isFieldValid("comment")) {
+      postComment(formValues.name, formValues.comment);
+      alert("Comment submitted");
+      setFormValues({
+        name: "",
+        comment: "",
+      });
+      setTouched({ name: false, comment: false });
+    } else {
+      alert("Comment submission failed, there is an error in your input");
+
+      if (!isFieldValid("name")) {
+        nameRef.current.focus();
+        setActive((prev) => ({ ...prev, name: true }));
+      } else if (!isFieldValid("comment")) {
+        commentRef.current.focus();
+        setActive((prev) => ({ ...prev, comment: true }));
+      }
+    }
+  };
   return (
     <>
       <form onSubmit={handleFormSubmit} className="form">
@@ -52,9 +88,16 @@ export default function Commentsform({ photoId, postComment }) {
             type="text"
             name="name"
             onChange={handleInputChange}
+            onFocus={handleOnFocus}
             value={formValues.name}
             onBlur={handleInputBlur}
-            className="form__input"
+            className={`form__input ${active.name ? "form__input--active" : ""}
+              ${
+                !isFieldValid("name") && touched.name
+                  ? "form__input--error"
+                  : ""
+              }`}
+            ref={nameRef}
           />
         </label>
         <label className="form__label">
@@ -63,12 +106,23 @@ export default function Commentsform({ photoId, postComment }) {
             type="textarea"
             name="comment"
             onChange={handleInputChange}
+            onFocus={handleOnFocus}
             value={formValues.comment}
             onBlur={handleInputBlur}
-            className="form__input form__input--long"
+            className={`form__input form__input--long ${
+              active.comment ? "form__input--active" : ""
+            }
+              ${
+                !isFieldValid("comment") && touched.comment
+                  ? "form__input--error"
+                  : ""
+              }`}
+            ref={commentRef}
           />
         </label>
-        <button type="submit" className="form__button">Submit</button>
+        <button type="submit" className="form__button">
+          Submit
+        </button>
       </form>
     </>
   );

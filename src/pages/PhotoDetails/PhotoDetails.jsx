@@ -18,7 +18,7 @@ export default function PhotoDetails() {
         );
         setSelectedPhoto(response.data);
       } catch (error) {
-        console.log("Error:", error);
+        console.error("Error:", error);
       }
     };
     getPhoto();

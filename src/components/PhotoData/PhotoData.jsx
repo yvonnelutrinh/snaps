@@ -30,7 +30,7 @@ export default function PhotoData({
             <img src={heart} alt="heart icon outlined" />
             &nbsp;<p>{likes} likes</p>
             </div>
-            <p className="photo-data__credit">Photo by {credit}</p>
+            <p className="photo-data__credit">Photo by &nbsp;{credit}</p>
             <p className="photo-data__date">{date}</p>
           </div>
         )}
