@@ -1,15 +1,21 @@
+import { useState } from "react";
 import FilterContainer from "../../components/FilterContainer/FilterContainer";
-import Hero from "../../components/Hero/Hero";
 import Gallery from "../../components/Gallery/Gallery";
-import "./HomePage.scss";
 import Header from "../../components/Header/Header";
+import Hero from "../../components/Hero/Hero";
+import "./HomePage.scss";
 
-export default function HomePage({
-  selectedFilters,
-  updateFilters,
-  filterClicked,
-  setFilterClicked,
-}) {
+export default function HomePage() {
+  const [filterClicked, setFilterClicked] = useState(false);
+  const [selectedFilters, setSelectedFilters] = useState([]);
+
+  function updateFilters(tag) {
+    if (selectedFilters.includes(tag)) {
+      setSelectedFilters([]);
+    } else {
+      setSelectedFilters([tag]);
+    }
+  }
   return (
     <>
       <Header

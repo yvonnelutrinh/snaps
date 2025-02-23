@@ -1,6 +1,6 @@
+import heart from "../../assets/images/Like_Outline.svg";
 import Tag from "../Tag/Tag";
 import "./PhotoData.scss";
-import heart from "../../assets/images/Like_Outline.svg";
 
 export default function PhotoData({
   tags,

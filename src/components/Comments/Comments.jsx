@@ -1,6 +1,6 @@
 import axios from "axios";
-import { BASE_URL, API_KEY } from "../../main";
 import { useEffect, useState } from "react";
+import { API_KEY, BASE_URL } from "../../main";
 import CommentForm from "../CommentForm/CommentForm";
 import "./Comments.scss";
 

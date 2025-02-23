@@ -5,44 +5,36 @@
 .comments {
   @include body;
   font-weight: 500;
-
   @include desktop {
     margin: 0 auto;
     width: 62.5vw;
   }
-  
   &__counter {
     font-weight: inherit;
     font-size: 0.875rem;
     line-height: 1.25rem;
     padding: 1.5rem 0 0.75rem 0;
-
     @include tablet {
       @include body;
     }
   }
-
   &__entry {
     border-top: 1.5px solid map.get($colors, secondary, dark);
   }
-
   &__header {
     color: map.get($colors, primary, accent);
     display: flex;
     justify-content: space-between;
     padding-top: 0.75rem;
-
     @include tablet {
       @include label;
       padding-top: 1.25rem;
     }
   }
-
   &__content {
     padding: 0.75rem 0;
     font-size: 0.875rem;
     line-height: 1.125rem;
-
     @include tablet {
       @include body;
       padding: 1rem 0;

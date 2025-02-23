@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
+import Header from "../../components/Header/Header";
 
 export default function ErrorPage() {
   return (
     <>
-      Page does not exist!{" "}
-      <Link to="/">Return to home page.</Link>
+      <Header />
+      Page does not exist!
     </>
   );
 }

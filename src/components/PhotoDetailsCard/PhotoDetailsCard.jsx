@@ -1,6 +1,6 @@
+import "../../components/PhotoCard/PhotoCard.scss";
 import Image from "../Image/Image";
 import PhotoData from "../PhotoData/PhotoData";
-import "../../components/PhotoCard/PhotoCard.scss";
 import "./PhotoDetailsCard.scss";
 
 export default function PhotoDetailsCard({ photo }) {

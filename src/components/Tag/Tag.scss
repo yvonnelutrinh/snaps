@@ -10,53 +10,44 @@
   background-color: map.get($colors, secondary, light);
   border-radius: 0.375rem;
   border: 0.0625rem solid map.get($colors, secondary, dark);
-
   @include tablet {
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
     text-wrap-mode: nowrap;
   }
-
   @include desktop {
     border-radius: 0.75rem;
   }
-
   &--selected {
     background-color: map.get($colors, secondary, dark);
   }
-
   &--filter {
     border: 0.0625rem solid map.get($colors, primary, accent);
     color: map.get($colors, primary, accent);
-
     @include desktop {
       border-radius: 0.375rem;
     }
   }
-
   &--filter-clicked {
     background-color: map.get($colors, primary, accent);
     border: 0.0625rem solid map.get($colors, primary, accent);
     color: map.get($colors, secondary, light);
-
     @include desktop {
       border-radius: 0.375rem;
     }
   }
-
   &--details {
     border-radius: 0.5rem;
-
     @include tablet {
-    font-size: 1.125rem;
-    line-height: 1.5rem;
-    padding: 0.5rem 1.625rem;
-    border-radius: .75rem;
+      font-size: 1.125rem;
+      line-height: 1.5rem;
+      padding: 0.5rem 1.625rem;
+      border-radius: 0.75rem;
     }
     @include desktop {
       font-size: 1.25rem;
       line-height: 1.625rem;
-      border: .0938rem solid #b7cec9;
+      border: 0.0938rem solid #b7cec9;
     }
   }
 }

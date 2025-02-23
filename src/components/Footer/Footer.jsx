@@ -1,9 +1,9 @@
+import { Link } from "react-router-dom";
 import facebook from "../../assets/images/Facebook.svg";
-import twitter from "../../assets/images/X_twitter.svg";
 import instagram from "../../assets/images/Instagram.svg";
 import pinterest from "../../assets/images/Pinterest.svg";
+import twitter from "../../assets/images/X_twitter.svg";
 import "./Footer.scss";
-import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (

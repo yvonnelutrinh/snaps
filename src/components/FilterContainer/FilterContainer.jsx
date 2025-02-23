@@ -1,16 +1,19 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { API_KEY, BASE_URL } from "../../main";
 import Tag from "../Tag/Tag";
 import "./FilterContainer.scss";
-import { BASE_URL, API_KEY } from "../../main";
-import { useEffect } from "react";
-import { useState } from "react";
-import axios from "axios";
 
 export default function FilterContainer({
   selectedFilters,
   updateFilters,
   filterClicked,
 }) {
-  const [tags, setTags] = useState([]);
+  const [tags, setTags] = useState([
+    "Loading...",
+    "Loading...",
+    "Loading...",
+  ]);
 
   useEffect(() => {
     const getTags = async () => {

@@ -1,9 +1,8 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { API_KEY, BASE_URL } from "../../main";
 import PhotoCard from "../PhotoCard/PhotoCard";
 import "./Gallery.scss";
-import axios from "axios";
-import { BASE_URL, API_KEY } from "../../main";
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 export default function Gallery({ filterClicked, selectedFilters }) {
   const [photos, setPhotos] = useState([]);

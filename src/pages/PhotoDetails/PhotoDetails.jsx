@@ -8,7 +8,15 @@ import Header from "../../components/Header/Header";
 
 export default function PhotoDetails() {
   const { photoId } = useParams();
-  const [selectedPhoto, setSelectedPhoto] = useState({});
+  const [selectedPhoto, setSelectedPhoto] = useState({
+    id: "loading...",
+    likes: "Loading",
+    photo: "",
+    photoDescription: "Loading...",
+    photographer: "Loading...",
+    tags: ["Loading...", "Loading...", "Loading..."],
+    timestamp: 0,
+  });
 
   useEffect(() => {
     const getPhoto = async () => {
@@ -22,7 +30,7 @@ export default function PhotoDetails() {
       }
     };
     getPhoto();
-  }, []);
+  }, [photoId]);
 
   return (
     <>

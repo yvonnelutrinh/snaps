@@ -1,7 +1,7 @@
+import { Link } from "react-router-dom";
 import BackButton from "../BackButton/BackButton";
 import FilterButton from "../FilterButton/FilterButton";
 import "./Header.scss";
-import { Link } from "react-router-dom";
 
 export default function Header({ filterClicked, setFilterClicked }) {
   return (

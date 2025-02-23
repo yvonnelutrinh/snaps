@@ -1,6 +1,6 @@
+import { Link } from "react-router-dom";
 import Credit from "../Credit/Credit";
 import "./Image.scss";
-import { Link } from "react-router-dom";
 
 export default function Image({ source, credit, alt, id, link }) {
   return (
