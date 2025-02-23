@@ -1,6 +1,12 @@
 import "./Tag.scss";
 
-export default function Tag({ tag, selected, clicked, updateFilters }) {
+export default function Tag({
+  tag,
+  selected,
+  clicked,
+  updateFilters,
+  details,
+}) {
   return updateFilters ? (
     <button
       onClick={() => updateFilters(tag)}
@@ -10,7 +16,11 @@ export default function Tag({ tag, selected, clicked, updateFilters }) {
     </button>
   ) : (
     <>
-      <div className={selected ? "tag tag--selected" : "tag"}>
+      <div
+        className={
+          details ? "tag tag--details" : (selected ? "tag tag--selected" : "tag")
+        }
+      >
         <p className="tag__copy">{tag}</p>
       </div>
     </>

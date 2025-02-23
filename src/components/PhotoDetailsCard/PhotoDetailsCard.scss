@@ -1,0 +1,21 @@
+@use "../../styles/partials/mixins.scss" as *;
+
+.photo-card {
+  &__img--details {
+    @include tablet {
+      height: 45.5vh;
+    }
+    @include desktop {
+      height: 76.5vh;
+    }
+  }
+  &--details {
+    margin: 1.5rem 0 3rem 0;
+    width: 93.5vw;
+    border: 0.0938rem solid #b7cec9;
+    @include desktop {
+      width: 62.5vw;
+      margin: 0 auto;
+    }
+  }
+}

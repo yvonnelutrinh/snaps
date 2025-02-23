@@ -1,20 +1,16 @@
 @use "../../styles/partials/mixins" as *;
 
-.main {
+.gallery {
   margin-bottom: 3rem;
-  @include label;
-
   @include tablet {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
   }
-
   @include desktop {
     margin: 0;
-    justify-content: start;
+    justify-content: space-between;
   }
-
   &--filter-open {
     @include desktop {
       margin-bottom: 3rem;

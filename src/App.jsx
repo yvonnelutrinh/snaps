@@ -1,45 +1,22 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.scss";
-import FilterContainer from "./components/FilterContainer/FilterContainer";
 import Footer from "./components/Footer/Footer";
-import Header from "./components/Header/Header";
-import Hero from "./components/Hero/Hero";
-import Main from "./components/Main/Main";
-import { useState } from "react";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import ErrorPage from "./pages/ErrorPage/ErrorPage";
+import HomePage from "./pages/HomePage/HomePage";
+import PhotoDetails from "./pages/PhotoDetails/PhotoDetails";
 
 function App() {
-  const [filterClicked, setFilterClicked] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState([]);
-
-  function updateFilters(tag) {
-    if (selectedFilters.includes(tag)) {
-      setSelectedFilters([]);
-    } else {
-      setSelectedFilters([tag]);
-    }
-  }
-
   return (
-    <>
-      <Header
-        filterClicked={filterClicked}
-        setFilterClicked={setFilterClicked}
-      />
-      <div className="content">
-        <FilterContainer
-          selectedFilters={selectedFilters}
-          updateFilters={updateFilters}
-          filterClicked={filterClicked}
-        />
-        <div className="content__hero-main">
-          <Hero filterClicked={filterClicked} />
-          <Main
-            filterClicked={filterClicked}
-            selectedFilters={selectedFilters}
-          />
-        </div>
-      </div>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="" element={<HomePage />} />
+        <Route path="/photo/:photoId" element={<PhotoDetails />} />
+        <Route path="*" element={<ErrorPage />} />
+      </Routes>
       <Footer />
-    </>
+    </BrowserRouter>
   );
 }
 

@@ -1,14 +1,19 @@
+import { Link } from "react-router-dom";
 import facebook from "../../assets/images/Facebook.svg";
-import twitter from "../../assets/images/X_twitter.svg";
 import instagram from "../../assets/images/Instagram.svg";
 import pinterest from "../../assets/images/Pinterest.svg";
+import twitter from "../../assets/images/X_twitter.svg";
 import "./Footer.scss";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <section className="footer__wrapper">
-        <h2 className="footer__logo">Snaps</h2>
+        <div className="footer__logo-wrapper">
+          <Link to="">
+            <h2 className="footer__logo">Snaps</h2>
+          </Link>
+        </div>
         <nav className="footer__nav">
           <ul className="footer__links">
             <li>For photographers</li>
