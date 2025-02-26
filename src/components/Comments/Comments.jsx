@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { API_KEY, BASE_URL } from "../../main";
+import { BASE_URL } from "../../main";
 import CommentForm from "../CommentForm/CommentForm";
 import "./Comments.scss";
 
@@ -11,7 +11,7 @@ export default function Comments({ photoId }) {
     const getComments = async () => {
       try {
         const response = await axios.get(
-          `${BASE_URL}/photos/${photoId}/comments?api_key=${API_KEY}`
+          `${BASE_URL}/photos/${photoId}/comments`
         );
         const commentList = response.data.sort((commentA, commentB) =>
           commentA.timestamp < commentB.timestamp ? 1 : -1
@@ -27,7 +27,7 @@ export default function Comments({ photoId }) {
   const postComment = async (name, comment) => {
     try {
       const newComment = await axios.post(
-        `${BASE_URL}/photos/${photoId}/comments?api_key=${API_KEY}`,
+        `${BASE_URL}/photos/${photoId}/comments`,
         { name, comment }
       );
       setComments([newComment.data, ...comments]);

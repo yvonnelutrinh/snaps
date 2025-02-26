@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { API_KEY, BASE_URL } from "../../main";
+import { BASE_URL } from "../../main";
 import PhotoCard from "../PhotoCard/PhotoCard";
 import "./Gallery.scss";
 
@@ -11,7 +11,7 @@ export default function Gallery({ filterClicked, selectedFilters }) {
     const getPhotos = async () => {
       try {
         const response = await axios.get(
-          `${BASE_URL}/photos?api_key=${API_KEY}`
+          `${BASE_URL}/photos`
         );
         setPhotos(response.data);
       } catch (error) {

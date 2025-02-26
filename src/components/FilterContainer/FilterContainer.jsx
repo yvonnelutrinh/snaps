@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { API_KEY, BASE_URL } from "../../main";
+import { BASE_URL } from "../../main";
 import Tag from "../Tag/Tag";
 import "./FilterContainer.scss";
 
@@ -18,7 +18,7 @@ export default function FilterContainer({
   useEffect(() => {
     const getTags = async () => {
       try {
-        const response = await axios.get(`${BASE_URL}/tags?api_key=${API_KEY}`);
+        const response = await axios.get(`${BASE_URL}/tags`);
         setTags(response.data);
       } catch (error) {
         console.error("Error:", error);

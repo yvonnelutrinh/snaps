@@ -1,10 +1,10 @@
-import { useParams } from "react-router-dom";
-import PhotoDetailsCard from "../../components/PhotoDetailsCard/PhotoDetailsCard";
-import { useEffect, useState } from "react";
 import axios from "axios";
-import { BASE_URL, API_KEY } from "../../main";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import Comments from "../../components/Comments/Comments";
 import Header from "../../components/Header/Header";
+import PhotoDetailsCard from "../../components/PhotoDetailsCard/PhotoDetailsCard";
+import { BASE_URL } from "../../main";
 
 export default function PhotoDetails() {
   const { photoId } = useParams();
@@ -22,7 +22,7 @@ export default function PhotoDetails() {
     const getPhoto = async () => {
       try {
         const response = await axios.get(
-          `${BASE_URL}/photos/${photoId}?api_key=${API_KEY}`
+          `${BASE_URL}/photos/${photoId}`
         );
         setSelectedPhoto(response.data);
       } catch (error) {
