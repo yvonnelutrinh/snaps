@@ -7,10 +7,12 @@
     flex-wrap: wrap;
     gap: 1.5rem;
   }
+
   @include desktop {
     margin: 0;
     justify-content: space-between;
   }
+  
   &--filter-open {
     @include desktop {
       margin-bottom: 3rem;

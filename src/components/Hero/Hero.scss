@@ -5,50 +5,58 @@
   @include desktop {
     padding: 0 7rem 5rem 0;
   }
+
   &__title {
     padding-bottom: 1.5rem;
     padding-top: 2.25rem;
-    @include small-body;
     font-weight: 300;
     font-size: 0.875rem;
+    @include small-body;
     @include tablet {
       padding-top: 3rem;
       font-size: 1.3125rem;
       line-height: 1.6875rem;
     }
+
     @include desktop {
       padding: 4.5rem 0 2.25rem 0;
     }
   }
+
   &__copy {
     @include desktop {
       padding-right: 24rem;
     }
+
     &--filter-open {
       @include desktop {
         padding-right: 0;
       }
     }
   }
+
   &__body {
-    @include title;
     font-size: 1.7813rem;
     line-height: 2.75rem;
     display: inline;
+    @include title;
     @include tablet {
       font-size: 2.4375rem;
     }
+
     @include desktop {
       font-size: 3.25rem;
       line-height: 4.125rem;
     }
+
     &--italic {
-      @include title-italic;
       font-size: 1.7813rem;
       line-height: 2.75rem;
+      @include title-italic;
       @include tablet {
         font-size: 2.4375rem;
       }
+
       @include desktop {
         font-size: 3.25rem;
         line-height: 4.125rem;
