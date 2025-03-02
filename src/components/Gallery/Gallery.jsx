@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { API_KEY, BASE_URL } from "../../main";
+import { BASE_URL } from "../../main";
+import Loading from "../Loading/Loading";
 import PhotoCard from "../PhotoCard/PhotoCard";
 import "./Gallery.scss";
 
@@ -10,9 +11,7 @@ export default function Gallery({ filterClicked, selectedFilters }) {
   useEffect(() => {
     const getPhotos = async () => {
       try {
-        const response = await axios.get(
-          `${BASE_URL}/photos?api_key=${API_KEY}`
-        );
+        const response = await axios.get(`${BASE_URL}/photos`);
         setPhotos(response.data);
       } catch (error) {
         console.error("Error:", error);
@@ -25,22 +24,11 @@ export default function Gallery({ filterClicked, selectedFilters }) {
     <main
       className={filterClicked ? "gallery gallery--filter-open" : "gallery"}
     >
-      {photos.map((photo) => {
-        if (selectedFilters.length === 0) {
-          return (
-            <PhotoCard
-              filterClicked={filterClicked}
-              photo={photo}
-              selectedFilters={selectedFilters}
-              key={photo.id}
-            />
-          );
-        } else {
-          const photoTagsSelected = photo.tags.filter((tag) =>
-            selectedFilters.includes(tag)
-          );
-
-          if (photoTagsSelected.length > 0) {
+      {photos.length === 0 ? (
+        <Loading />
+      ) : (
+        photos.map((photo) => {
+          if (selectedFilters.length === 0) {
             return (
               <PhotoCard
                 filterClicked={filterClicked}
@@ -49,9 +37,24 @@ export default function Gallery({ filterClicked, selectedFilters }) {
                 key={photo.id}
               />
             );
+          } else {
+            const photoTagsSelected = photo.tags.filter((tag) =>
+              selectedFilters.includes(tag)
+            );
+
+            if (photoTagsSelected.length > 0) {
+              return (
+                <PhotoCard
+                  filterClicked={filterClicked}
+                  photo={photo}
+                  selectedFilters={selectedFilters}
+                  key={photo.id}
+                />
+              );
+            }
           }
-        }
-      })}
+        })
+      )}
     </main>
   );
 }

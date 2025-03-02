@@ -13,9 +13,11 @@
     flex-basis: 48.325%;
     margin-bottom: 0;
   }
+
   @include desktop {
     flex-basis: 32%;
   }
+  
   &--filter-open {
     @include desktop {
       flex-basis: 48.4%;

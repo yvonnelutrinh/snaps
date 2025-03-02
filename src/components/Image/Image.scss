@@ -5,6 +5,7 @@
     position: sticky;
     line-height: 0;
   }
+
   &__img {
     width: 100%;
     height: 32vh;
@@ -13,6 +14,7 @@
     @include tablet {
       height: 23.5vh;
     }
+    
     @include desktop {
       height: 38.5vh;
     }

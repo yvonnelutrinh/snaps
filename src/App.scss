@@ -8,9 +8,7 @@ body {
   background-color: map.get($colors, primary, bg);
   padding: 0 1rem;
   justify-self: center;
-
   @include body;
-
   @include tablet {
     padding: 0 1.5rem;
   }

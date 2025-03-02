@@ -1,7 +1,9 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { API_KEY, BASE_URL } from "../../main";
+import { BASE_URL } from "../../main";
 import CommentForm from "../CommentForm/CommentForm";
+import DateConverter from "../DateConverter/DateConverter";
+import Loading from "../Loading/Loading";
 import "./Comments.scss";
 
 export default function Comments({ photoId }) {
@@ -11,7 +13,7 @@ export default function Comments({ photoId }) {
     const getComments = async () => {
       try {
         const response = await axios.get(
-          `${BASE_URL}/photos/${photoId}/comments?api_key=${API_KEY}`
+          `${BASE_URL}/photos/${photoId}/comments`
         );
         const commentList = response.data.sort((commentA, commentB) =>
           commentA.timestamp < commentB.timestamp ? 1 : -1
@@ -24,21 +26,9 @@ export default function Comments({ photoId }) {
     getComments();
   }, []);
 
-  const postComment = async (name, comment) => {
-    try {
-      const newComment = await axios.post(
-        `${BASE_URL}/photos/${photoId}/comments?api_key=${API_KEY}`,
-        { name, comment }
-      );
-      setComments([newComment.data, ...comments]);
-    } catch (error) {
-      console.error("Error:", error);
-    }
-  };
-
   return (
     <>
-      <CommentForm postComment={postComment} />
+      <CommentForm setComments={setComments} photoId={photoId} />
       <div className="comments">
         <h2 className="comments__counter">
           {comments.length}{" "}
@@ -46,21 +36,21 @@ export default function Comments({ photoId }) {
             ? "Comments"
             : "Comment"}
         </h2>
-        {comments.map((comment, key) => (
-          <div key={key} className="comments__entry">
-            <div className="comments__header">
-              <p>{comment.name}</p>
-              <p>
-                {new Date(comment.timestamp).toLocaleDateString("en-US", {
-                  month: "2-digit",
-                  day: "2-digit",
-                  year: "numeric",
-                })}
-              </p>
+        {comments.length === 0 ? (
+          <Loading />
+        ) : (
+          comments.map((comment, key) => (
+            <div key={key} className="comments__entry">
+              <div className="comments__header">
+                <p>{comment.name}</p>
+                <p>
+                  <DateConverter epoch={comment.timestamp} />
+                </p>
+              </div>
+              <p className="comments__content">{comment.comment}</p>
             </div>
-            <p className="comments__content">{comment.comment}</p>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </>
   );
