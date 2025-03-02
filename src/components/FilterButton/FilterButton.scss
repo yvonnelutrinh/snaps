@@ -4,7 +4,6 @@
 
 .filter {
   &__button {
-    @include label;
     font-size: 0.875rem;
     color: map.get($colors, primary, accent);
     border: solid 0.125rem map.get($colors, primary, accent);
@@ -15,9 +14,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+    @include label;
     @include tablet {
       padding: 0.5rem 1.75rem;
     }
+
     &--active {
       background-color: map.get($colors, primary, accent);
       color: map.get($colors, secondary, light);
@@ -28,6 +29,7 @@
     height: 0.6875rem;
     fill: map.get($colors, primary, dark);
   }
+
   &__icon {
     fill: map.get($colors, primary, accent);
     &--active {

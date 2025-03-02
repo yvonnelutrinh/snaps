@@ -1,7 +1,30 @@
+import axios from "axios";
 import { useRef, useState } from "react";
+import { BASE_URL } from "../../main";
 import "./CommentForm.scss";
 
-export default function Commentsform({ postComment }) {
+export default function Commentsform({ setComments, photoId }) {
+  const postComment = async (name, comment) => {
+    try {
+      const newComment = await axios.post(
+        `${BASE_URL}/photos/${photoId}/comments`,
+        { name, comment }
+      );
+      if (newComment.data.comment) {
+        // re-fetches comments (in case someone else made a comment)
+        const response = await axios.get(
+          `${BASE_URL}/photos/${photoId}/comments`
+        );
+        const commentList = response.data.sort((commentA, commentB) =>
+          commentA.timestamp < commentB.timestamp ? 1 : -1
+        );
+        setComments(commentList);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
   const [formValues, setFormValues] = useState({
     name: "",
     comment: "",

@@ -4,15 +4,16 @@
 
 .header {
   &__back {
-    @include heading;
     font-size: 1.5rem;
     color: map.get($colors, primary, accent);
     display: flex;
     gap: 0.75rem;
+    @include heading;
     @include tablet {
       font-size: 1.5rem;
     }
   }
+
   &__icon {
     width: 1.375rem;
   }

@@ -3,12 +3,13 @@
 @use "sass:map";
 
 .comments {
-  @include body;
   font-weight: 500;
+  @include body;
   @include desktop {
     margin: 0 auto;
     width: 62.5vw;
   }
+
   &__counter {
     font-weight: inherit;
     font-size: 0.875rem;
@@ -18,9 +19,11 @@
       @include body;
     }
   }
+
   &__entry {
     border-top: 1.5px solid map.get($colors, secondary, dark);
   }
+
   &__header {
     color: map.get($colors, primary, accent);
     display: flex;
@@ -31,6 +34,7 @@
       padding-top: 1.25rem;
     }
   }
+
   &__content {
     padding: 0.75rem 0;
     font-size: 0.875rem;
