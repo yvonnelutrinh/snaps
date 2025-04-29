@@ -16,9 +16,12 @@ export default function FilterContainer({
     const getTags = async () => {
       try {
         const response = await axios.get(`${BASE_URL}/tags`);
-        setTags(response.data);
+        // ensure tags is always an array
+        const tagsArray = Array.isArray(response.data) ? response.data : [];
+        setTags(tagsArray);
       } catch (error) {
         console.error("Error:", error);
+        setTags([]); // defensive: set to empty array on error
       }
     };
     getTags();

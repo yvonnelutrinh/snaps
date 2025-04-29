@@ -12,9 +12,12 @@ export default function Gallery({ filterClicked, selectedFilters }) {
     const getPhotos = async () => {
       try {
         const response = await axios.get(`${BASE_URL}/photos`);
-        setPhotos(response.data);
+        // defensive: ensure photos is always an array
+        const photosArray = Array.isArray(response.data) ? response.data : [];
+        setPhotos(photosArray);
       } catch (error) {
         console.error("Error:", error);
+        setPhotos([]); // defensive: set to empty array on error
       }
     };
     getPhotos();
